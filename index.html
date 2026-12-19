@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLOBAL LEARNING AI • 中文</title>
+  <meta name="theme-color" content="#781F32" />
+  <style>
+    :root {
+      --burgundy: #781F32;
+      --burgundy-dark: #5C1524;
+      --lime: #659323;
+      --gold-soft: #E7C875;
+      --cream: #FFF9F0;
+      --text: #343434;
+      --white: #FFFFFF;
+      --muted: #665E60;
+      --border: #E8DCCB;
+      --success-bg: #EEF7E6;
+      --warn-bg: #FDF5DF;
+      --danger: #9F1D2C;
+      --danger-bg: #FDECEE;
+      --radius: 16px;
+      --shadow: 0 4px 14px rgba(120, 31, 50, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 88px;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 25;
+      background: var(--burgundy); color: var(--white);
+      padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .back-btn {
+      background: rgba(255,255,255,0.16); border: 1px solid var(--gold-soft);
+      color: var(--white); width: 40px; height: 40px; border-radius: 12px;
+      font-size: 18px; display: none; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .back-btn.show { display: inline-flex; }
+    .brand { font-size: 16px; font-weight: 800; letter-spacing: 0.2px; }
+    .badge-local {
+      font-size: 11px; background: rgba(231,200,117,0.22); color: var(--white);
+      border: 1px solid var(--gold-soft); padding: 4px 9px; border-radius: 99px; font-weight: 700;
+    }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.16s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero {
+      background: linear-gradient(160deg, var(--white) 0%, var(--warn-bg) 100%);
+      border: 1.5px solid var(--gold-soft); border-radius: var(--radius);
+      padding: 20px 16px; margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .logo-mark {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--burgundy); color: var(--white);
+      padding: 6px 12px; border-radius: 99px; font-weight: 800; font-size: 13px;
+      border: 1px solid var(--gold-soft);
+    }
+    .hero h1 { margin: 12px 0 6px; font-size: 22px; color: var(--burgundy); }
+    .hero p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px; margin-bottom: 13px;
+      box-shadow: 0 2px 8px rgba(52,52,52,0.04);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 16.5px; color: var(--burgundy); }
+
+    .notice {
+      background: var(--cream); border-left: 4px solid var(--gold-soft);
+      padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 12px;
+    }
+    .notice.ok { background: var(--success-bg); border-left-color: var(--lime); }
+    .notice.warn { background: var(--warn-bg); border-left-color: var(--gold-soft); }
+    .notice.err { background: var(--danger-bg); border-left-color: var(--danger); color: var(--danger); }
+
+    label { display: block; font-size: 13px; font-weight: 700; margin: 9px 0 4px; color: var(--text); }
+    input, select, textarea {
+      width: 100%; padding: 12px; border: 1.5px solid var(--border);
+      border-radius: 12px; font-size: 15px; background: var(--white); color: var(--text); font-family: inherit;
+    }
+    textarea { min-height: 82px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
+
+    .btn {
+      width: 100%; min-height: 46px; padding: 12px 15px; border: none; border-radius: 12px;
+      font-size: 14.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 8px; text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-burgundy { background: var(--burgundy); color: var(--white); }
+    .btn-lime { background: var(--lime); color: var(--white); }
+    .btn-gold { background: var(--gold-soft); color: var(--text); border: 1px solid var(--burgundy); }
+    .btn-soft { background: var(--cream); color: var(--burgundy); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
+    .btn-sm { min-height: 38px; padding: 8px 12px; font-size: 12.5px; width: auto; margin-top: 0; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .role-grid { grid-template-columns: 1fr; } }
+    .role-card {
+      background: var(--white); border: 2px solid var(--border); border-radius: var(--radius);
+      padding: 18px 15px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+    }
+    .role-card.teacher { border-color: var(--burgundy); }
+    .role-icon {
+      width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-size: 24px; background: var(--warn-bg); border: 1px solid var(--gold-soft);
+    }
+
+    .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .hub-grid { grid-template-columns: 1fr; } }
+    .hub-tile {
+      background: var(--cream); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 13px; text-align: left; cursor: pointer; min-height: 82px;
+    }
+    .hub-tile strong { display: block; color: var(--burgundy); font-size: 14.5px; }
+    .hub-tile span { font-size: 12px; color: var(--muted); }
+
+    .item-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      margin-bottom: 9px; background: var(--cream);
+    }
+    .item-title { font-size: 15px; font-weight: 800; margin: 0 0 4px; color: var(--text); }
+    .item-meta { font-size: 12.5px; color: var(--muted); margin: 0 0 7px; }
+    .pill {
+      display: inline-block; background: var(--success-bg); color: var(--lime);
+      border: 1px solid var(--lime); font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 99px; margin-right: 6px;
+    }
+    .pill.warn { background: var(--warn-bg); color: var(--burgundy); border-color: var(--gold-soft); }
+
+    .ref-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px;
+      background: var(--cream); display: flex; gap: 10px; margin-top: 8px;
+    }
+    .ref-thumb { width: 76px; height: 76px; object-fit: cover; border-radius: 10px; }
+    .lesson-page {
+      border: 1.5px solid var(--gold-soft); border-radius: 14px; padding: 13px;
+      margin-bottom: 12px; background: var(--white);
+    }
+    .lesson-page-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid var(--burgundy); padding-bottom: 6px; margin-bottom: 10px;
+    }
+
+    #print-area { display: none; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%);
+      background: var(--text); color: var(--white); padding: 10px 16px; border-radius: 99px;
+      font-size: 13px; font-weight: 700; z-index: 60; display: none; max-width: 92%; text-align: center;
+    }
+    .toast.show { display: block; }
+    .toast.ok { background: var(--lime); }
+    .toast.err { background: var(--danger); }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--white);
+      border-top: 2px solid var(--burgundy); display: grid; grid-template-columns: repeat(5, 1fr);
+      height: 68px; z-index: 30;
+    }
+    .bottom-nav.locked { display: none; }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--burgundy); border-top: 3px solid var(--gold-soft); }
+
+    @media print {
+      @page { size: A4 portrait; margin: 14mm; }
+      body { background: var(--white) !important; padding: 0 !important; color: var(--text) !important; font-size: 11.5pt; }
+      .topbar, .bottom-nav, .container, .toast, .no-print { display: none !important; }
+      #print-area { display: block !important; }
+      .print-header { border-bottom: 2.5px solid var(--burgundy); padding-bottom: 8px; margin-bottom: 14px; }
+      .print-title { color: var(--burgundy); font-size: 18pt; font-weight: 800; margin: 0; }
+      .print-sub { color: var(--muted); font-size: 10pt; margin-top: 4px; }
+      .print-box { border: 1px solid var(--gold-soft); border-radius: 8px; padding: 12px; background: var(--cream); white-space: pre-wrap; line-height: 1.6; }
+      .print-page-break { page-break-after: always; break-after: page; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="backBtn" class="back-btn" onclick="handleBack()" aria-label="Quay lại">←</button>
+      <div class="brand">GLOBAL LEARNING AI • 中文</div>
+    </div>
+    <div class="badge-local" id="sessionBadge">Chưa xác thực</div>
+  </header>
+
+  <main class="container">
+    <!-- 1. TRANG ĐẦU TIÊN & ĐĂNG NHẬP GOOGLE THẬT -->
+    <section id="view-landing" class="view active">
+      <div class="hero">
+        <div class="logo-mark">中文 • GLOBAL LEARNING AI</div>
+        <h1>Nền tảng hỗ trợ giảng dạy Tiếng Trung</h1>
+        <p>Quản lý lớp học, lịch dạy, hồ sơ giáo viên, soạn giáo án tiếng Trung (HSK 1–6, giao tiếp, thiếu nhi) và xuất PDF A4. Yêu cầu xác thực Google thật để vào khu vực quản lý.</p>
+      </div>
+
+      <div class="card">
+        <h2>Đăng nhập Google</h2>
+        <div id="authStatusBox" class="notice warn">
+          <strong>Trạng thái:</strong> Chưa đăng nhập. Cần kết nối Internet để xác thực Google Identity Services.
+        </div>
+
+        <label for="gisClientIdInput">Google OAuth Client ID (Web application)</label>
+        <input id="gisClientIdInput" type="text" placeholder="Dán Client ID thật từ Google Cloud Console (không dùng giá trị giả)" onchange="saveGisClientId(this.value)" />
+
+        <div id="gsiButtonHost" style="margin-top:10px; min-height:44px;"></div>
+        <button class="btn btn-burgundy" id="btnGoogleSignIn" type="button" onclick="triggerGoogleSignIn()">🔐 ĐĂNG NHẬP BẰNG GOOGLE</button>
+        <div class="item-meta" style="margin-top:8px;">
+          Không lưu mật khẩu Google. Không tự cấp quyền giáo viên/quản trị tại trình duyệt.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Cấu hình máy chủ xác thực / Proxy (tùy chọn)</h2>
+        <label for="proxyUrlInput">URL Web App Google Apps Script / Backend</label>
+        <input id="proxyUrlInput" type="url" placeholder="https://script.google.com/macros/s/..../exec" onchange="saveProxyUrl(this.value)" />
+        <div class="btn-group">
+          <button class="btn btn-soft btn-sm" type="button" onclick="testAiConnection()">🔌 Kiểm tra kết nối</button>
+          <button class="btn btn-danger btn-sm" type="button" onclick="clearProxyUrl()">Xóa URL</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CHỌN VAI TRÒ SAU KHI XÁC THỰC -->
+    <section id="view-role" class="view">
+      <div class="card">
+        <h2>Xác thực thành công</h2>
+        <div id="authUserSummary" class="notice ok"></div>
+        <p class="item-meta" id="approvalNotice">Quyền giáo viên cần được máy chủ/trung tâm phê duyệt.</p>
+        <div class="btn-group">
+          <button class="btn btn-danger btn-sm" type="button" onclick="signOutGoogle()">Đăng xuất Google</button>
+        </div>
+      </div>
+
+      <div class="role-grid">
+        <div class="role-card teacher">
+          <div class="role-icon">🎓</div>
+          <strong style="font-size:17px; color:var(--burgundy);">A. GIÁO VIÊN</strong>
+          <div class="item-meta">Hồ sơ, lớp được giao, lịch dạy, AI giáo án tiếng Trung, kho giáo trình, PDF A4, Google Meet, điểm danh.</div>
+          <button class="btn btn-burgundy" id="btnEnterTeacher" type="button" onclick="enterTeacherHub()">Vào khu vực giáo viên</button>
+        </div>
+
+        <div class="role-card">
+          <div class="role-icon">📘</div>
+          <strong style="font-size:17px; color:var(--lime);">B. HỌC VIÊN</strong>
+          <div class="item-meta">Xem bài học, lịch tham gia và tài liệu ôn tập.</div>
+          <button class="btn btn-gold" type="button" onclick="showStudentDevNotice()">Đang phát triển</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KHU VỰC GIÁO VIÊN (HUB) -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <h1 id="greetingText">Khu vực giáo viên</h1>
+        <p id="teacherIdentityLine">Đã xác thực tài khoản Google.</p>
+        <div class="btn-group">
+          <button class="btn btn-soft btn-sm" type="button" onclick="go('role')">Đổi vai trò</button>
+          <button class="btn btn-danger btn-sm" type="button" onclick="signOutGoogle()">Đăng xuất</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Chức năng giáo viên</h2>
+        <div class="hub-grid">
+          <button class="hub-tile" type="button" onclick="go('profile')"><strong>👤 Hồ sơ giáo viên</strong><span>Nháp máy &amp; trạng thái đồng bộ</span></button>
+          <button class="hub-tile" type="button" onclick="go('classes')"><strong>🎥 Lớp học được giao</strong><span>Google Meet, điểm danh &amp; nhận xét</span></button>
+          <button class="hub-tile" type="button" onclick="go('schedule')"><strong>📅 Lịch dạy</strong><span>Theo dõi buổi dạy theo ngày</span></button>
+          <button class="hub-tile" type="button" onclick="go('studio')"><strong>🀄 AI tạo giáo án</strong><span>HSK 1–6, giao tiếp, thiếu nhi</span></button>
+          <button class="hub-tile" type="button" onclick="go('saved')"><strong>📚 Kho giáo trình</strong><span>Mở lại, sửa &amp; xuất PDF A4</span></button>
+          <button class="hub-tile" type="button" onclick="go('refstudio')"><strong>🎨 Ảnh mẫu &amp; bộ bài</strong><span>Phân tích màu &amp; dàn trang</span></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tổng quan cục bộ (IndexedDB)</h2>
+        <div class="row-2">
+          <div class="item-card" style="text-align:center; margin:0;">
+            <div style="font-size:22px; font-weight:800; color:var(--burgundy);" id="statLessons">0</div>
+            <div class="item-meta">Giáo trình &amp; bộ bài</div>
+          </div>
+          <div class="item-card" style="text-align:center; margin:0;">
+            <div style="font-size:22px; font-weight:800; color:var(--lime);" id="statClasses">0</div>
+            <div class="item-meta">Lớp học được giao</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HỒ SƠ GIÁO VIÊN -->
+    <section id="view-profile" class="view">
+      <div class="card">
+        <h2>Hồ sơ giáo viên</h2>
+        <div id="profileSyncBadge" class="notice warn">
+          <span class="pill warn">Lưu tạm trên thiết bị</span> Chưa đồng bộ máy chủ.
+        </div>
+        <label for="pName">Họ tên</label><input id="pName" type="text" />
+        <label for="pEmail">Email (từ tài khoản Google)</label><input id="pEmail" type="email" readonly />
+        <div class="row-2">
+          <div><label for="pLang">Ngôn ngữ giảng dạy</label><input id="pLang" type="text" value="Tiếng Trung - Tiếng Việt" /></div>
+          <div><label for="pQual">Trình độ chuyên môn</label><input id="pQual" type="text" placeholder="VD: HSK5 / Cử nhân Ngôn ngữ Trung" /></div>
+        </div>
+        <label for="pExp">Kinh nghiệm</label><textarea id="pExp" placeholder="Số năm dạy, đối tượng học viên..."></textarea>
+        <label for="pSlots">Khung giờ có thể dạy</label><input id="pSlots" type="text" placeholder="VD: T2–T6 18:00–21:30" />
+        <label for="pNote">Thông tin hồ sơ khác</label><input id="pNote" type="text" placeholder="Phong cách giảng dạy, ghi chú..." />
+        <div class="btn-group">
+          <button class="btn btn-burgundy btn-sm" type="button" onclick="saveProfileLocal()">💾 Lưu tạm trên thiết bị</button>
+          <button class="btn btn-lime btn-sm" type="button" onclick="syncProfileToServer()">☁️ Đồng bộ máy chủ</button>
+          <button class="btn btn-soft btn-sm" type="button" onclick="reloadProfile()">↻ Tải lại</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. AI TẠO GIÁO ÁN TIẾNG TRUNG -->
+    <section id="view-studio" class="view">
+      <div class="card">
+        <h2>AI tạo giáo án tiếng Trung</h2>
+        <div class="notice">Tự động phân bổ thời gian, kèm chữ Hán, Pinyin có dấu thanh, nghĩa tiếng Việt, hội thoại, trò chơi &amp; đáp án.</div>
+
+        <label for="fSubject">Chương trình / Cấp độ</label>
+        <select id="fSubject">
+          <option value="Tiếng Trung giao tiếp">Tiếng Trung giao tiếp</option>
+          <option value="HSK 1">Giáo trình HSK 1</option>
+          <option value="HSK 2">Giáo trình HSK 2</option>
+          <option value="HSK 3">Giáo trình HSK 3</option>
+          <option value="HSK 4">Giáo trình HSK 4</option>
+          <option value="HSK 5">Giáo trình HSK 5</option>
+          <option value="HSK 6">Giáo trình HSK 6</option>
+          <option value="Tiếng Trung trẻ em">Tiếng Trung trẻ em</option>
+        </select>
+
+        <div class="row-2">
+          <div><label for="fAge">Đối tượng / Độ tuổi</label><input id="fAge" type="text" value="Người mới bắt đầu" /></div>
+          <div>
+            <label for="fLevel">Trình độ</label>
+            <select id="fLevel">
+              <option>Mới bắt đầu</option>
+              <option>Trẻ em</option>
+              <option>Cơ bản (HSK 1–2)</option>
+              <option>Trung cấp (HSK 3–4)</option>
+              <option>Nâng cao (HSK 5–6)</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="fTopic">Chủ đề bài học *</label>
+        <input id="fTopic" type="text" placeholder="VD: Tự giới thiệu bản thân" />
+        <label for="fGoal">Mục tiêu cụ thể</label>
+        <input id="fGoal" type="text" placeholder="VD: Học đúng 5 câu tự giới thiệu" />
+
+        <div class="row-2">
+          <div>
+            <label for="fDuration">Thời lượng (phút)</label>
+            <select id="fDuration">
+              <option value="30" selected>30 phút</option>
+              <option value="45">45 phút</option>
+              <option value="60">60 phút</option>
+              <option value="90">90 phút</option>
+            </select>
+          </div>
+          <div>
+            <label for="fGenMode">Chế độ tạo</label>
+            <select id="fGenMode">
+              <option value="auto">Tự động (AI Proxy nếu có, mẫu nếu chưa)</option>
+              <option value="template">Khung mẫu cục bộ (Offline)</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="fNotes">Yêu cầu riêng</label>
+        <textarea id="fNotes"></textarea>
+        <button class="btn btn-burgundy" id="btnGenLesson" type="button" onclick="generateLesson()">✨ Tạo giáo trình tiếng Trung</button>
+      </div>
+
+      <div id="lessonPreviewCard" class="card" style="display:none;">
+        <h2>Xem trước, Chỉnh sửa &amp; Xuất PDF A4</h2>
+        <div id="lessonGenBadge" class="item-meta"></div>
+        <input id="editLessonTitle" type="text" style="margin-bottom:8px; font-weight:800;" />
+        <textarea id="editLessonContent" style="min-height:320px;"></textarea>
+        <div class="btn-group">
+          <button class="btn btn-burgundy btn-sm" type="button" onclick="saveCurrentLesson()">💾 Lưu giáo trình</button>
+          <button class="btn btn-lime btn-sm" type="button" onclick="printSingleLessonA4()">🖨 Xuất PDF A4</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ẢNH MẪU & BỘ BÀI -->
+    <section id="view-refstudio" class="view">
+      <div class="card">
+        <h2>Ảnh mẫu &amp; Dàn trang nhiều bài</h2>
+        <label for="refFiles">Tải ảnh mẫu (JPG, PNG, WEBP)</label>
+        <input id="refFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple onchange="handleRefUpload(event)" />
+        <div id="refList"></div>
+        <div class="btn-group">
+          <button class="btn btn-soft btn-sm" type="button" onclick="analyzeReferenceImages()">🔍 Phân tích bảng màu</button>
+          <button class="btn btn-lime btn-sm" type="button" onclick="buildMultiLessonDeck()">✨ Tạo bộ 5 bài</button>
+        </div>
+        <div id="deckEditorCard" style="display:none; margin-top:12px;">
+          <input id="deckTitle" type="text" style="font-weight:800; margin-bottom:8px;" />
+          <div id="deckPages"></div>
+          <div class="btn-group">
+            <button class="btn btn-burgundy btn-sm" type="button" onclick="saveDeckVersion('Bản chỉnh sửa')">💾 Lưu phiên bản</button>
+            <button class="btn btn-lime btn-sm" type="button" onclick="printDeckA4()">🖨 Xuất PDF A4 bộ bài</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. KHO GIÁO TRÌNH -->
+    <section id="view-saved" class="view">
+      <div class="card">
+        <h2>Kho giáo trình đã lưu</h2>
+        <div id="savedList"></div>
+      </div>
+    </section>
+
+    <!-- 8. LỚP HỌC, GOOGLE MEET, ĐIỂM DANH & NHẬN XÉT -->
+    <section id="view-classes" class="view">
+      <div class="card">
+        <h2 id="classFormTitle">Thêm / Cập nhật lớp học được giao</h2>
+        <div class="notice">Trạng thái Meet: chỉ mở link do bạn dán (chưa tự động tạo phòng qua API).</div>
+        <input type="hidden" id="cEditId" />
+        <label for="cName">Tên lớp học *</label><input id="cName" type="text" placeholder="VD: Lớp Tiếng Trung 1-1" />
+        <label for="cCode">Mã lớp &amp; mục tiêu học tập</label><input id="cCode" type="text" placeholder="VD: CN-101 • Giao tiếp cơ bản" />
+        <label for="cStudent">Học viên (chỉ hiển thị cho GV được giao)</label><input id="cStudent" type="text" />
+        <div class="row-2">
+          <div><label for="cDate">Ngày học *</label><input id="cDate" type="date" /></div>
+          <div><label for="cTime">Giờ học *</label><input id="cTime" type="time" /></div>
+        </div>
+        <label for="cMeet">Đường dẫn Google Meet</label><input id="cMeet" type="url" placeholder="https://meet.google.com/..." />
+        <label for="cLessonId">Gắn giáo trình</label><select id="cLessonId"><option value="">-- Chưa chọn --</option></select>
+        <div class="row-2">
+          <div>
+            <label for="cStatus">Trạng thái lớp</label>
+            <select id="cStatus"><option>Đang mở</option><option>Hoàn thành</option><option>Tạm hoãn</option></select>
+          </div>
+          <div>
+            <label for="cAttendance">Điểm danh</label>
+            <select id="cAttendance"><option>Chưa diễn ra</option><option>Có mặt</option><option>Vắng mặt</option><option>Dời lịch</option></select>
+          </div>
+        </div>
+        <label for="cReview">Nhận xét sau buổi học</label><textarea id="cReview"></textarea>
+        <button class="btn btn-burgundy" type="button" onclick="saveClass()">💾 Lưu lớp học</button>
+        <button class="btn btn-soft" id="cCancelBtn" style="display:none;" type="button" onclick="resetClassForm()">Hủy chỉnh sửa</button>
+      </div>
+      <div class="card"><h2>Danh sách lớp học được giao</h2><div id="classesList"></div></div>
+    </section>
+
+    <!-- 9. LỊCH DẠY & LỊCH SỬ BUỔI DẠY -->
+    <section id="view-schedule" class="view">
+      <div class="card">
+        <h2>Lịch dạy theo ngày</h2>
+        <input id="scheduleDateFilter" type="date" onchange="renderSchedule()" />
+        <div id="scheduleList" style="margin-top:10px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Vùng in PDF A4 tách biệt hoàn toàn khỏi textarea -->
+  <div id="print-area"></div>
+  <div id="toast" class="toast"></div>
+
+  <nav class="bottom-nav locked" id="bottomNav">
+    <button class="nav-btn active" data-nav="home" onclick="go('home')">🏠<span>Tổng quan</span></button>
+    <button class="nav-btn" data-nav="classes" onclick="go('classes')">🎥<span>Lớp học</span></button>
+    <button class="nav-btn" data-nav="studio" onclick="go('studio')">🀄<span>Tạo bài</span></button>
+    <button class="nav-btn" data-nav="saved" onclick="go('saved')">📚<span>Kho bài</span></button>
+    <button class="nav-btn" data-nav="profile" onclick="go('profile')">👤<span>Hồ sơ</span></button>
+  </nav>
+
+  <script>
+    const DB_NAME = "GlobalLearningAI_DB";
+    const DB_VER = 1;
+    let db = null;
+    let authSession = null; // { email, name, idToken, verifiedRole, approved }
+    let refImages = [];
+    let currentDeck = null;
+    let editingLessonId = null;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VER);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains("lessons")) d.createObjectStore("lessons", { keyPath: "id" });
+          if (!d.objectStoreNames.contains("classes")) d.createObjectStore("classes", { keyPath: "id" });
+          if (!d.objectStoreNames.contains("decks")) d.createObjectStore("decks", { keyPath: "id" });
+          if (!d.objectStoreNames.contains("refs")) d.createObjectStore("refs", { keyPath: "id" });
+        };
+        req.onsuccess = () => { db = req.result; resolve(db); };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbGetAll(store) {
+      return new Promise((resolve) => {
+        if (!db) return resolve([]);
+        const tx = db.transaction(store, "readonly");
+        const req = tx.objectStore(store).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      });
+    }
+    function idbPut(store, item) {
+      return new Promise((resolve) => {
+        if (!db) return resolve(false);
+        const tx = db.transaction(store, "readwrite");
+        tx.objectStore(store).put(item);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    }
+    function idbDelete(store, id) {
+      return new Promise((resolve) => {
+        if (!db) return resolve(false);
+        const tx = db.transaction(store, "readwrite");
+        tx.objectStore(store).delete(id);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    }
+
+    function showToast(msg, type = "ok") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast show " + type;
+      setTimeout(() => { el.className = "toast"; }, 3200);
+    }
+
+    function isProtectedView(view) {
+      return !["landing", "role"].includes(view);
+    }
+
+    function go(view) {
+      if (isProtectedView(view) && !authSession) {
+        showToast("Vui lòng đăng nhập Google trước.", "err");
+        view = "landing";
+      }
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + view).classList.add("active");
+      document.getElementById("backBtn").classList.toggle("show", view !== "landing");
+      document.getElementById("bottomNav").classList.toggle("locked", !authSession || view === "role");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === view));
+      if (view === "home") updateStats();
+      if (view === "profile") reloadProfile();
+      if (view === "saved") renderSavedAll();
+      if (view === "classes") { populateLessonSelect(); renderClasses(); }
+      if (view === "schedule") renderSchedule();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleBack() {
+      const active = document.querySelector(".view.active")?.id || "";
+      if (active === "view-role") go("landing");
+      else if (authSession) go("home");
+      else go("landing");
+    }
+
+    // Google Identity Services (real OAuth client ID only, no mock)
+    function getGisClientId() {
+      try { return (localStorage.getItem("glai_gis_client_id") || "").trim(); } catch (e) { return ""; }
+    }
+    function saveGisClientId(val) {
+      const clean = (val || "").trim();
+      try { clean ? localStorage.setItem("glai_gis_client_id", clean) : localStorage.removeItem("glai_gis_client_id"); } catch (e) {}
+      loadGisScriptIfPossible();
+    }
+
+    function decodeJwtPayload(jwt) {
+      try {
+        const part = jwt.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+        return JSON.parse(atob(part));
+      } catch (e) { return null; }
+    }
+
+    function loadGisScriptIfPossible() {
+      const clientId = getGisClientId();
+      const box = document.getElementById("authStatusBox");
+      if (!navigator.onLine) {
+        box.className = "notice err";
+        box.innerHTML = "<strong>Mất kết nối Internet:</strong> Đăng nhập Google không hoạt động offline.";
+        return;
+      }
+      if (!clientId || clientId.includes("YOUR_") || clientId.includes("FAKE")) {
+        box.className = "notice warn";
+        box.innerHTML = "<strong>Chưa có OAuth Client ID thật:</strong> Hãy dán Client ID từ Google Cloud Console.";
+        return;
+      }
+      if (window.google?.accounts?.id) {
+        renderGsiButton(clientId);
+        return;
+      }
+      const s = document.createElement("script");
+      s.src = "https://accounts.google.com/gsi/client";
+      s.async = true;
+      s.defer = true;
+      s.onload = () => renderGsiButton(clientId);
+      s.onerror = () => {
+        box.className = "notice err";
+        box.innerHTML = "<strong>Lỗi tải Google Identity Services:</strong> Kiểm tra mạng hoặc trình duyệt.";
+      };
+      document.head.appendChild(s);
+    }
+
+    function renderGsiButton(clientId) {
+      window.google.accounts.id.initialize({
+        client_id: clientId,
+        callback: handleGoogleCredentialResponse
+      });
+      const host = document.getElementById("gsiButtonHost");
+      host.innerHTML = "";
+      window.google.accounts.id.renderButton(host, { theme: "outline", size: "large", width: 320 });
+    }
+
+    function triggerGoogleSignIn() {
+      if (!navigator.onLine) {
+        showToast("Mất kết nối Internet. Không thể đăng nhập Google.", "err");
+        return;
+      }
+      const clientId = getGisClientId();
+      if (!clientId) {
+        showToast("Hãy nhập Google OAuth Client ID thật trước.", "err");
+        return;
+      }
+      if (!window.google?.accounts?.id) {
+        loadGisScriptIfPossible();
+        showToast("Đang tải Google Identity Services, thử lại sau giây lát.", "err");
+        return;
+      }
+      window.google.accounts.id.prompt((notification) => {
+        if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+          showToast("Đăng nhập bị hủy hoặc trình duyệt chặn popup.", "err");
+        }
+      });
+    }
+
+    async function handleGoogleCredentialResponse(response) {
+      if (!response?.credential) {
+        showToast("Đăng nhập Google thất bại.", "err");
+        return;
+      }
+      const payload = decodeJwtPayload(response.credential);
+      if (!payload?.email) {
+        showToast("Không đọc được thông tin tài khoản Google.", "err");
+        return;
+      }
+
+      // Server-side verification if proxy URL is configured; never trust client role self-elevation
+      let approved = false;
+      let serverRole = "pending_review";
+      const proxyUrl = getProxyUrl();
+      if (proxyUrl && navigator.onLine) {
+        try {
+          const r = await fetch(proxyUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "verify_teacher", idToken: response.credential })
+          });
+          const data = await r.json();
+          if (data && data.ok) {
+            approved = Boolean(data.approved);
+            serverRole = data.role || (approved ? "teacher" : "pending_review");
+          }
+        } catch (e) {
+          approved = false;
+          serverRole = "unverified_offline_check";
+        }
+      }
+
+      authSession = {
+        email: payload.email,
+        name: payload.name || payload.email,
+        idToken: response.credential,
+        approved,
+        role: serverRole
+      };
+      document.getElementById("sessionBadge").textContent = authSession.email;
+      document.getElementById("authUserSummary").innerHTML =
+        `<strong>${escapeHtml(authSession.name)}</strong> (${escapeHtml(authSession.email)})`;
+      document.getElementById("approvalNotice").textContent = approved
+        ? "Trạng thái máy chủ: Đã phê duyệt vai trò Giáo viên."
+        : "Trạng thái máy chủ: Chưa xác nhận phê duyệt từ trung tâm (một số thao tác đồng bộ máy chủ sẽ bị giới hạn).";
+      document.getElementById("pEmail").value = authSession.email;
+      if (!document.getElementById("pName").value) document.getElementById("pName").value = authSession.name;
+      go("role");
+    }
+
+    function signOutGoogle() {
+      if (window.google?.accounts?.id) {
+        try { window.google.accounts.id.disableAutoSelect(); } catch (e) {}
+      }
+      authSession = null;
+      document.getElementById("sessionBadge").textContent = "Chưa xác thực";
+      go("landing");
+      showToast("Đã đăng xuất.");
+    }
+
+    function enterTeacherHub() {
+      if (!authSession) return go("landing");
+      go("home");
+    }
+
+    function showStudentDevNotice() {
+      showToast("Khu vực Học viên đang phát triển. Hiện tập trung khu vực Giáo viên.", "err");
+    }
+
+    // Proxy URL (no API key in HTML/JS/localStorage)
+    function getProxyUrl() {
+      try { return (localStorage.getItem("glai_proxy_url") || "").trim(); } catch (e) { return ""; }
+    }
+    function saveProxyUrl(val) {
+      const clean = (val || "").trim();
+      try { clean ? localStorage.setItem("glai_proxy_url", clean) : localStorage.removeItem("glai_proxy_url"); } catch (e) {}
+      showToast(clean ? "Đã lưu URL Proxy." : "Đã xóa URL Proxy.");
+    }
+    function clearProxyUrl() {
+      document.getElementById("proxyUrlInput").value = "";
+      saveProxyUrl("");
+    }
+    async function testAiConnection() {
+      const url = getProxyUrl();
+      if (!url) return showToast("Hãy dán URL Proxy trước.", "err");
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "ping", idToken: authSession?.idToken || "" })
+        });
+        const data = await res.json();
+        showToast(data?.ok ? "Kết nối Proxy thành công." : "Proxy chưa sẵn sàng.", data?.ok ? "ok" : "err");
+      } catch (e) {
+        showToast("Không kết nối được Proxy.", "err");
+      }
+    }
+
+    // Teacher Profile (local draft vs server synced)
+    function getProfileKey() {
+      return "glai_profile_" + (authSession?.email || "guest");
+    }
+    function saveProfileLocal() {
+      const prof = {
+        name: document.getElementById("pName").value.trim(),
+        email: authSession?.email || "",
+        lang: document.getElementById("pLang").value.trim(),
+        qual: document.getElementById("pQual").value.trim(),
+        exp: document.getElementById("pExp").value.trim(),
+        slots: document.getElementById("pSlots").value.trim(),
+        note: document.getElementById("pNote").value.trim(),
+        synced: false,
+        updatedAt: new Date().toLocaleString("vi-VN")
+      };
+      localStorage.setItem(getProfileKey(), JSON.stringify(prof));
+      renderProfileBadge(prof);
+      showToast("Đã lưu hồ sơ tạm trên thiết bị.");
+    }
+    async function syncProfileToServer() {
+      if (!authSession?.idToken) return showToast("Cần đăng nhập Google trước.", "err");
+      const url = getProxyUrl();
+      if (!url) return showToast("Chưa cấu hình URL máy chủ/Proxy.", "err");
+      const prof = {
+        name: document.getElementById("pName").value.trim(),
+        lang: document.getElementById("pLang").value.trim(),
+        qual: document.getElementById("pQual").value.trim(),
+        exp: document.getElementById("pExp").value.trim(),
+        slots: document.getElementById("pSlots").value.trim(),
+        note: document.getElementById("pNote").value.trim()
+      };
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "save_teacher_profile", idToken: authSession.idToken, profile: prof })
+        });
+        const data = await res.json();
+        if (data?.ok) {
+          const saved = { ...prof, email: authSession.email, synced: true, updatedAt: new Date().toLocaleString("vi-VN") };
+          localStorage.setItem(getProfileKey(), JSON.stringify(saved));
+          renderProfileBadge(saved);
+          showToast("Đã đồng bộ hồ sơ lên máy chủ.");
+        } else {
+          showToast(data?.error || "Máy chủ từ chối đồng bộ.", "err");
+        }
+      } catch (e) {
+        showToast("Lỗi mạng khi đồng bộ hồ sơ.", "err");
+      }
+    }
+    function reloadProfile() {
+      document.getElementById("pEmail").value = authSession?.email || "";
+      let prof = null;
+      try { prof = JSON.parse(localStorage.getItem(getProfileKey()) || "null"); } catch (e) {}
+      if (prof) {
+        document.getElementById("pName").value = prof.name || "";
+        document.getElementById("pLang").value = prof.lang || "Tiếng Trung - Tiếng Việt";
+        document.getElementById("pQual").value = prof.qual || "";
+        document.getElementById("pExp").value = prof.exp || "";
+        document.getElementById("pSlots").value = prof.slots || "";
+        document.getElementById("pNote").value = prof.note || "";
+      }
+      renderProfileBadge(prof);
+    }
+    function renderProfileBadge(prof) {
+      const el = document.getElementById("profileSyncBadge");
+      if (prof?.synced) {
+        el.className = "notice ok";
+        el.innerHTML = `<span class="pill">Đã đồng bộ máy chủ</span> Cập nhật: ${escapeHtml(prof.updatedAt || "")}`;
+      } else {
+        el.className = "notice warn";
+        el.innerHTML = `<span class="pill warn">Lưu tạm trên thiết bị</span> Chưa đồng bộ máy chủ.`;
+      }
+    }
+
+    // Lessons & Chinese AI Builder
+    function buildOfflineChineseLesson(subject, age, level, topic, goal, duration, notes) {
+      return `GIÁO ÁN TIẾNG TRUNG: ${topic.toUpperCase()}
+Chương trình: ${subject} | Đối tượng: ${age} | Trình độ: ${level} | Thời lượng: ${duration} phút
+Mục tiêu: ${goal || "Nắm vững kiến thức trọng tâm"}
+Ghi chú: ${notes || "Không có"}
+
+1. Khởi động & Chào hỏi: 你好 (nǐ hǎo) — Xin chào; 您好 (nín hǎo) — Kính ngữ.
+2. Từ vựng & Pinyin: Ghi theo cấu trúc Chữ Hán (Pinyin có dấu thanh) — Nghĩa tiếng Việt.
+3. Hội thoại thực hành: Đóng vai A–B có gợi ý, sau đó bỏ Pinyin.
+4. Trò chơi & Đáp án: Phản xạ nhanh nghe tiếng Việt nói tiếng Trung, kiểm tra cuối buổi.`;
+    }
+
+    async function generateLesson() {
+      const subject = document.getElementById("fSubject").value;
+      const age = document.getElementById("fAge").value.trim() || "Người mới bắt đầu";
+      const level = document.getElementById("fLevel").value;
+      const topic = document.getElementById("fTopic").value.trim();
+      const goal = document.getElementById("fGoal").value.trim();
+      const duration = document.getElementById("fDuration").value;
+      const notes = document.getElementById("fNotes").value.trim();
+      const mode = document.getElementById("fGenMode").value;
+      if (!topic) return showToast("Vui lòng nhập chủ đề bài học.", "err");
+
+      editingLessonId = null;
+      const btn = document.getElementById("btnGenLesson");
+      const badge = document.getElementById("lessonGenBadge");
+      const titleEl = document.getElementById("editLessonTitle");
+      const contentEl = document.getElementById("editLessonContent");
+      titleEl.value = `[${subject}] ${topic} (${duration} phút)`;
+
+      const proxyUrl = getProxyUrl();
+      if (mode === "auto" && proxyUrl && navigator.onLine) {
+        btn.disabled = true;
+        try {
+          const res = await fetch(proxyUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "generate_chinese_lesson",
+              idToken: authSession?.idToken || "",
+              subject, age, level, topic, goal, duration, notes
+            })
+          });
+          const data = await res.json();
+          if (data?.ok && data?.text) {
+            contentEl.value = data.text;
+            badge.textContent = "Nguồn: AI thật qua Proxy";
+            document.getElementById("lessonPreviewCard").style.display = "block";
+            btn.disabled = false;
+            return;
+          }
+        } catch (e) {}
+        btn.disabled = false;
+      }
+
+      contentEl.value = buildOfflineChineseLesson(subject, age, level, topic, goal, duration, notes);
+      badge.textContent = "Nguồn: Khung mẫu cục bộ (Offline)";
+      document.getElementById("lessonPreviewCard").style.display = "block";
+    }
+
+    async function saveCurrentLesson() {
+      const title = document.getElementById("editLessonTitle").value.trim();
+      const content = document.getElementById("editLessonContent").value.trim();
+      if (!title || !content) return showToast("Thiếu tiêu đề hoặc nội dung.", "err");
+      await idbPut("lessons", {
+        id: editingLessonId || "les_" + Date.now(),
+        ownerEmail: authSession?.email || "",
+        title, content,
+        updatedAt: new Date().toLocaleString("vi-VN")
+      });
+      editingLessonId = null;
+      updateStats();
+      showToast("Đã lưu giáo trình vào IndexedDB.");
+    }
+
+    function printSingleLessonA4() {
+      const title = document.getElementById("editLessonTitle").value.trim() || "Giáo án tiếng Trung";
+      const content = document.getElementById("editLessonContent").value || "";
+      document.getElementById("print-area").innerHTML = `
+        <div class="print-header">
+          <p class="print-title">${escapeHtml(title)}</p>
+          <div class="print-sub">GLOBAL LEARNING AI • 中文 | Giáo viên: ${escapeHtml(authSession?.email || "")}</div>
+        </div>
+        <div class="print-box">${escapeHtml(content)}</div>
+      `;
+      window.print();
+    }
+
+    // Reference images & multi-lesson deck (preserved)
+    async function handleRefUpload(event) {
+      const files = Array.from(event.target.files || []);
+      for (const file of files) {
+        const dataUrl = await readCompressedDataUrl(file, 900);
+        const item = { id: "ref_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), dataUrl, note: "" };
+        refImages.push(item);
+        await idbPut("refs", item);
+      }
+      renderRefList();
+      event.target.value = "";
+    }
+    function readCompressedDataUrl(file, maxSize) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.82));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    function renderRefList() {
+      const box = document.getElementById("refList");
+      box.innerHTML = refImages.map((r, i) => `
+        <div class="ref-card">
+          <img class="ref-thumb" src="${r.dataUrl}" alt="Ảnh mẫu ${i + 1}" />
+          <div><strong>Ảnh mẫu #${i + 1}</strong><div class="item-meta">Đã lưu cục bộ</div></div>
+        </div>
+      `).join("");
+    }
+    function analyzeReferenceImages() {
+      if (!refImages.length) return showToast("Hãy tải ít nhất 1 ảnh mẫu.", "err");
+      showToast(`Đã ghi nhận ${refImages.length} ảnh mẫu (giữ bảng màu thương hiệu #781F32 / #659323 / #E7C875).`);
+    }
+    function buildMultiLessonDeck() {
+      const pages = Array.from({ length: 5 }, (_, i) => ({
+        title: `Bài ${i + 1}`,
+        content: `Mục tiêu: Ôn Pinyin & chữ Hán.\nTừ vựng: 你好 (nǐ hǎo) — Xin chào.\nHội thoại & bài tập thực hành.`
+      }));
+      currentDeck = { id: "deck_" + Date.now(), title: "Bộ giáo trình tiếng Trung (5 bài)", pages, versions: [] };
+      document.getElementById("deckTitle").value = currentDeck.title;
+      document.getElementById("deckPages").innerHTML = pages.map((p, idx) => `
+        <div class="lesson-page">
+          <div class="lesson-page-hdr"><strong>${escapeHtml(p.title)}</strong></div>
+          <textarea onchange="currentDeck.pages[${idx}].content = this.value">${escapeHtml(p.content)}</textarea>
+        </div>
+      `).join("");
+      document.getElementById("deckEditorCard").style.display = "block";
+    }
+    async function saveDeckVersion(label) {
+      if (!currentDeck) return;
+      currentDeck.title = document.getElementById("deckTitle").value.trim() || currentDeck.title;
+      currentDeck.updatedAt = new Date().toLocaleString("vi-VN");
+      await idbPut("decks", currentDeck);
+      updateStats();
+      showToast(`Đã lưu "${label}".`);
+    }
+    function printDeckA4() {
+      if (!currentDeck) return;
+      document.getElementById("print-area").innerHTML = currentDeck.pages.map((p, i) => `
+        <div class="${i < currentDeck.pages.length - 1 ? "print-page-break" : ""}">
+          <div class="print-header"><p class="print-title">${escapeHtml(currentDeck.title)} — ${escapeHtml(p.title)}</p></div>
+          <div class="print-box">${escapeHtml(p.content)}</div>
+        </div>
+      `).join("");
+      window.print();
+    }
+
+    // Saved library
+    async function renderSavedAll() {
+      const box = document.getElementById("savedList");
+      const decks = await idbGetAll("decks");
+      const lessons = await idbGetAll("lessons");
+      const items = [
+        ...decks.map(d => `<div class="item-card"><p class="item-title"><span class="pill">Bộ bài</span>${escapeHtml(d.title)}</p><div class="btn-group"><button class="btn btn-danger btn-sm" onclick="deleteDeck('${d.id}')">Xóa</button></div></div>`),
+        ...lessons.map(l => `<div class="item-card"><p class="item-title"><span class="pill">1 bài</span>${escapeHtml(l.title)}</p><p class="item-meta">${escapeHtml(l.updatedAt || "")}</p><div class="btn-group"><button class="btn btn-soft btn-sm" onclick="openSingleLesson('${l.id}')">Mở / Sửa</button><button class="btn btn-danger btn-sm" onclick="deleteSingleLesson('${l.id}')">Xóa</button></div></div>`)
+      ];
+      box.innerHTML = items.length ? items.join("") : `<div class="item-meta">Chưa có giáo trình nào.</div>`;
+    }
+    async function openSingleLesson(id) {
+      const list = await idbGetAll("lessons");
+      const l = list.find(x => x.id === id);
+      if (!l) return;
+      editingLessonId = l.id;
+      document.getElementById("editLessonTitle").value = l.title;
+      document.getElementById("editLessonContent").value = l.content;
+      document.getElementById("lessonPreviewCard").style.display = "block";
+      go("studio");
+    }
+    async function deleteSingleLesson(id) { await idbDelete("lessons", id); renderSavedAll(); updateStats(); }
+    async function deleteDeck(id) { await idbDelete("decks", id); renderSavedAll(); updateStats(); }
+
+    // Classes & Schedule
+    async function populateLessonSelect() {
+      const sel = document.getElementById("cLessonId");
+      const lessons = await idbGetAll("lessons");
+      sel.innerHTML = `<option value="">-- Chưa chọn --</option>` + lessons.map(l => `<option value="${l.id}">${escapeHtml(l.title)}</option>`).join("");
+    }
+    async function saveClass() {
+      const name = document.getElementById("cName").value.trim();
+      const date = document.getElementById("cDate").value;
+      const time = document.getElementById("cTime").value;
+      if (!name || !date || !time) return showToast("Nhập tên lớp, ngày và giờ.", "err");
+      await idbPut("classes", {
+        id: document.getElementById("cEditId").value || "cls_" + Date.now(),
+        ownerEmail: authSession?.email || "",
+        name,
+        code: document.getElementById("cCode").value.trim(),
+        student: document.getElementById("cStudent").value.trim(),
+        date, time,
+        meet: document.getElementById("cMeet").value.trim(),
+        lessonId: document.getElementById("cLessonId").value,
+        status: document.getElementById("cStatus").value,
+        attendance: document.getElementById("cAttendance").value,
+        review: document.getElementById("cReview").value.trim()
+      });
+      resetClassForm();
+      renderClasses();
+      updateStats();
+      showToast("Đã lưu lớp học.");
+    }
+    function resetClassForm() {
+      document.getElementById("cEditId").value = "";
+      ["cName", "cCode", "cStudent", "cDate", "cTime", "cMeet", "cReview"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("cCancelBtn").style.display = "none";
+    }
+    async function editClass(id) {
+      const c = (await idbGetAll("classes")).find(x => x.id === id);
+      if (!c) return;
+      await populateLessonSelect();
+      document.getElementById("cEditId").value = c.id;
+      document.getElementById("cName").value = c.name;
+      document.getElementById("cCode").value = c.code || "";
+      document.getElementById("cStudent").value = c.student || "";
+      document.getElementById("cDate").value = c.date;
+      document.getElementById("cTime").value = c.time;
+      document.getElementById("cMeet").value = c.meet || "";
+      document.getElementById("cLessonId").value = c.lessonId || "";
+      document.getElementById("cStatus").value = c.status || "Đang mở";
+      document.getElementById("cAttendance").value = c.attendance || "Chưa diễn ra";
+      document.getElementById("cReview").value = c.review || "";
+      document.getElementById("cCancelBtn").style.display = "inline-flex";
+      go("classes");
+    }
+    async function deleteClass(id) { await idbDelete("classes", id); renderClasses(); updateStats(); }
+    async function renderClasses() {
+      const box = document.getElementById("classesList");
+      const list = await idbGetAll("classes");
+      box.innerHTML = list.length ? list.map(c => `
+        <div class="item-card">
+          <p class="item-title">${escapeHtml(c.name)} <span class="pill">${escapeHtml(c.status || "Đang mở")}</span></p>
+          <p class="item-meta">${escapeHtml(c.code || "")} • ${escapeHtml(c.date)} ${escapeHtml(c.time)} • Điểm danh: ${escapeHtml(c.attendance || "")}</p>
+          ${c.student ? `<div class="item-meta">Học viên: ${escapeHtml(c.student)}</div>` : ""}
+          ${c.review ? `<div class="item-meta">Nhận xét: ${escapeHtml(c.review)}</div>` : ""}
+          <div class="btn-group">
+            ${c.meet ? `<a class="btn btn-lime btn-sm" href="${escapeHtml(c.meet)}" target="_blank" rel="noopener">Mở Google Meet</a>` : `<span class="item-meta">Chưa có link Meet</span>`}
+            <button class="btn btn-soft btn-sm" onclick="editClass('${c.id}')">Điểm danh / Sửa</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteClass('${c.id}')">Xóa</button>
+          </div>
+        </div>
+      `).join("") : `<div class="item-meta">Chưa có lớp học được giao.</div>`;
+    }
+    async function renderSchedule() {
+      const filterDate = document.getElementById("scheduleDateFilter").value;
+      let list = (await idbGetAll("classes")).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+      if (filterDate) list = list.filter(c => c.date === filterDate);
+      document.getElementById("scheduleList").innerHTML = list.length ? list.map(c => `
+        <div class="item-card">
+          <p class="item-title">${escapeHtml(c.date)} — ${escapeHtml(c.time)} — ${escapeHtml(c.name)}</p>
+          <p class="item-meta">Trạng thái: ${escapeHtml(c.status || "")} • Điểm danh: ${escapeHtml(c.attendance || "")}</p>
+        </div>
+      `).join("") : `<div class="item-meta">Không có buổi dạy nào.</div>`;
+    }
+
+    async function updateStats() {
+      const lessons = await idbGetAll("lessons");
+      const decks = await idbGetAll("decks");
+      const classes = await idbGetAll("classes");
+      document.getElementById("statLessons").textContent = lessons.length + decks.length;
+      document.getElementById("statClasses").textContent = classes.length;
+      document.getElementById("teacherIdentityLine").textContent = `Tài khoản: ${authSession?.email || ""}`;
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    (async function init() {
+      await openDB();
+      try {
+        localStorage.removeItem("glai_gemini_key_local");
+        const savedClientId = getGisClientId();
+        if (savedClientId) document.getElementById("gisClientIdInput").value = savedClientId;
+        const savedProxy = getProxyUrl();
+        if (savedProxy) document.getElementById("proxyUrlInput").value = savedProxy;
+      } catch (e) {}
+      refImages = await idbGetAll("refs");
+      renderRefList();
+      loadGisScriptIfPossible();
+    })();
+  </script>
+</body>
+</html>
